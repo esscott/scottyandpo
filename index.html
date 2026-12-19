@@ -13,9 +13,9 @@
   }
 
   :root {
-    --subtitle-size: 1.75rem;
-    --text-size: 1.25rem;
-    --caption-size: 1rem;
+    --subtitle-size: clamp(2.4rem, 7vw, 3.2rem);
+    --text-size: clamp(1.7rem, 2.4vw + 0.9rem, 2.2rem);
+    --caption-size: 1.4rem;
   }
 
   * { box-sizing: border-box; }
@@ -25,24 +25,24 @@
   body {
     margin: 0;
     font-family: "Scottyfont", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 1.25rem;
-    line-height: 1.6;
-    letter-spacing: 0.04em;
+    font-size: var(--text-size);
+    line-height: 1.35;
+    letter-spacing: 0;
     text-transform: uppercase;
     text-align: left;
   }
 
   main {
-    max-width: 42rem;
+    max-width: 56rem;
     margin: 0 auto;
     padding: 2.5rem 1.25rem 4rem;
   }
 
   h1, h2, p, ul, figure { margin: 0; font-weight: normal; font-size: inherit; }
 
-  h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
+  h1 { font-size: clamp(3.5rem, 15vw, 7rem); line-height: 1.05; }
 
-  header { margin-bottom: 2rem; }
+  header { margin-bottom: 2rem; text-align: center; }
 
   p { font-size: var(--text-size); margin-bottom: 1.25rem; }
 
@@ -60,9 +60,11 @@
     justify-content: center;
   }
 
+  .small { max-width: 20rem; margin: 2rem 0 0; }
+
   figcaption { font-size: var(--caption-size); margin-top: 0.5rem; }
 
-  h2 { margin-top: 2rem; }
+  h2 { font-size: clamp(2.2rem, 6vw, 2.8rem); margin-top: 2.5rem; }
 
   ul { list-style: none; padding: 0 0 0 1.5rem; margin-top: 0.25rem; }
 
@@ -86,7 +88,7 @@
     padding: 0.25rem 0;
   }
 
-  .signup input { flex: 1 1 14rem; min-width: 0; }
+  .signup input { flex: 1 1 14rem; max-width: 22rem; min-width: 0; }
   .signup input::placeholder { color: inherit; opacity: 0.5; }
   .signup button { cursor: pointer; padding: 0.25rem 0.75rem; }
   .signup input:focus-visible, .signup button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -136,7 +138,7 @@
     <iframe name="signup-frame" id="signup-frame" hidden></iframe>
   </div>
 
-  <img loading="lazy" decoding="async" src="images/emma_holding_po.jpg" alt="Emma holding Po" style="margin-top:2rem">
+  <img loading="lazy" decoding="async" src="images/emma_holding_po.jpg" alt="Emma holding Po" class="small">
 
 </main>
 <script>

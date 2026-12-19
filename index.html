@@ -1,7 +1,157 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scotty + Po</title>
+<meta name="description" content="Scotty + Po, a Finnsheep flock at New Leaf Farm in Durham, Maine.">
+<style>
+  @font-face {
+    font-family: "Scottyfont";
+    src: url("fonts/Scottyfont-Regular.ttf") format("truetype");
+    font-display: swap;
+  }
+
+  :root {
+    --subtitle-size: 1.75rem;
+    --text-size: 1.25rem;
+    --caption-size: 1rem;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    font-family: "Scottyfont", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  main {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  h1, h2, p, ul, figure { margin: 0; font-weight: normal; font-size: inherit; }
+
+  h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
+
+  header { margin-bottom: 2rem; }
+
+  p { font-size: var(--text-size); margin-bottom: 1.25rem; }
+
+  .subtitle { font-size: var(--subtitle-size); line-height: 1.2; }
+
+  figure { margin: 0 0 1.25rem; }
+
+  img, .photo { display: block; width: 100%; max-width: 100%; height: auto; }
+
+  .photo {
+    aspect-ratio: 3 / 2;
+    background: rgba(128, 128, 128, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  figcaption { font-size: var(--caption-size); margin-top: 0.5rem; }
+
+  h2 { margin-top: 2rem; }
+
+  ul { list-style: none; padding: 0 0 0 1.5rem; margin-top: 0.25rem; }
+
+  li::before { content: "- "; }
+
+  [hidden] { display: none !important; }
+
+  .signup { margin-top: 2rem; }
+
+  .signup form { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+  .signup input, .signup button {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    padding: 0.25rem 0;
+  }
+
+  .signup input { flex: 1 1 14rem; min-width: 0; }
+  .signup input::placeholder { color: inherit; opacity: 0.5; }
+  .signup button { cursor: pointer; padding: 0.25rem 0.75rem; }
+  .signup input:focus-visible, .signup button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+</style>
+</head>
 <body>
-<h1>Hello Scott + Po</h1>
-<p>I'm hosted with GitHub Pages.</p>
+<main>
+
+  <header>
+    <h1>Scotty + Po</h1>
+    <p class="subtitle">At New Leaf Farm</p>
+  </header>
+
+  <p>This is my starter flock of six Finnsheep ewes. Plans are in place to expand to 50+ sheep in the coming years. We recently moved to New Leaf Farm in Durham, Maine with my parents, Larisa and Peter. As the co-owners and caretakers of this 75 acre forever farm, we plan to honor its history with deep love and respect for the land.</p>
+
+  <figure>
+    <img decoding="async" src="images/flock_intro.jpg" alt="The flock lined up at the fence with colorful buckets">
+    <figcaption>The Flock: Po, Mabel, Animal, Ovinia, Goldy, Foxy</figcaption>
+  </figure>
+
+  <p>This has always been my dream. I grew up neighboring Shearbrooke Farm in Standish, Maine where I fell in love with the simplicity of being a sheep. When I began working as a teenager, I found purpose in the routine and the unpredictability of farming. I love the feeling of showering, eating bowls of pasta, and getting cozy after pushing my body to its limit. That&rsquo;s what life is all about for me.</p>
+
+  <figure>
+    <img loading="lazy" decoding="async" src="images/shearbrooke_farm.jpeg" alt="Emma and her sister Claire feeding a sheep through a fence">
+    <figcaption>Little Emma, sister Claire, and sheep Sweetie at Shearbrooke Farm, Standish, ME</figcaption>
+  </figure>
+
+  <h2>Coming Soon&hellip;</h2>
+  <ul>
+    <li>Raw fleece</li>
+    <li>Yarn skeins</li>
+    <li>Organic seedlings</li>
+    <li>Barn dances</li>
+    <li>Farm dinners</li>
+  </ul>
+
+  <div class="signup">
+    <p id="signup-label">Email list so you get to know</p>
+    <form id="signup-form" action="https://docs.google.com/forms/d/e/1FAIpQLScx24gPli6xR9RYgcRCnSizzkwlYuYyXKkyticbWuRJYGWgzA/formResponse" method="post" target="signup-frame">
+      <input type="email" name="entry.114827040" placeholder="Email address" aria-labelledby="signup-label" required>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="signup-thanks" hidden>Thank you!</p>
+    <iframe name="signup-frame" id="signup-frame" hidden></iframe>
+  </div>
+
+  <img loading="lazy" decoding="async" src="images/emma_holding_po.jpg" alt="Emma holding Po" style="margin-top:2rem">
+
+</main>
+<script>
+  (function () {
+    var form = document.getElementById("signup-form");
+    var frame = document.getElementById("signup-frame");
+    var thanks = document.getElementById("signup-thanks");
+    var sent = false;
+    form.addEventListener("submit", function () { sent = true; });
+    frame.addEventListener("load", function () {
+      if (!sent) return;
+      form.hidden = true;
+      thanks.hidden = false;
+    });
+  })();
+</script>
 </body>
 </html>
